@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrená en Casa</title>
+<meta name="claude:search" content="Landing page en español para vender programas de entrenamiento en casa sin elementos, con precios en pesos argentinos. Muestra seis planes ilustrados con figuras haciendo ejercicios (HIIT, abdomen, piernas y glúteos, full body, movilidad y un plan para principiantes), un buscador de rutina según nivel y tiempo, un pack completo con descuento y un carrito. Tienda de rutinas de fitness y ejercicios con el peso del cuerpo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: energetic, friendly shop landing that sells affordable home workout plans
+   IDEA a row of colourful workout mats, each with a figure caught mid-exercise, like gym poster cards
+   PICTURE six program cards drawn with bold rounded figures doing jumping jacks, squats, planks, lunges
+   COLOUR blazing orange ground for the first screen, ink plum-black, lime accent, pink support; white below
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT title and pitch across the top, six cards full width beneath; phone: title, swipeable cards, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131d);--ink:light-dark(#1e1a28,#f3f0f7);--mute:light-dark(#5d586a,#b2acbf);--or:#ff5a2c;--or2:light-dark(#ff5a2c,#e2471b);--lime:#cdf24a;--pink:#ffb4c8;--plum:#1e1a28;--card:light-dark(#f6f4f9,#1f1b28);--line:light-dark(#e4e0ea,#322c3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--lime)}
+nav a.l{text-decoration:none;opacity:.85;font-weight:600}
+nav a.l:hover{opacity:1}
+.cartbtn{background:var(--lime);color:var(--plum);border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.hero{background:var(--or2);color:#fff;padding-bottom:36px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,6.4vw,84px);text-transform:none}
+.hero h1 em{font-style:normal;color:var(--plum)}
+.hero p{font-size:18px;margin:0 0 18px;max-width:56ch;color:#fff6f1}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b1,.b2{border-radius:999px;padding:12px 24px;min-height:48px;font-weight:700;border:2px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b1{background:var(--plum);color:#fff}
+.b1:hover{background:#000}
+.b2{border-color:#fff;color:#fff}
+.b2:hover{background:#ffffff1f}
+.mats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:36px}
+.mat{border:0;padding:0;background:none;text-align:left;color:var(--plum);transition:transform .25s}
+.mat:hover{transform:translateY(-6px)}
+.mat svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 6px 0 #00000026}
+.mat span{display:block;color:#fff;font-weight:700;margin-top:10px;font-size:15px;line-height:1.25}
+.mat small{display:block;color:#ffe4d9;font-size:14px;font-weight:600}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin:30px 0 0;padding:0;list-style:none}
+.facts b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;color:var(--plum)}
+.facts li{font-weight:600;font-size:15px}
+h2{font-size:clamp(36px,4.6vw,56px)}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0;font-size:17px}
+.finder{background:var(--plum);color:#fff}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.finder .lead{color:#cfc9da}
+.qs{display:grid;gap:14px;margin-top:22px}
+.qs label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:transparent;color:#fff;border:2px solid #ffffff40;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.opt[aria-pressed=true]{background:var(--lime);color:var(--plum);border-color:var(--lime)}
+.rec{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.rec svg{width:150px;border-radius:14px}
+.rec .why{color:var(--mute);font-size:15px;margin:6px 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tab{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.tab[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-rows:auto 1fr}
+.item svg{width:100%;height:auto;border-radius:16px;display:block;aspect-ratio:200/150}
+.item .in{padding:14px 4px 2px;display:flex;flex-direction:column}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.item h3{font-size:30px;margin-bottom:6px}
+.item p{margin:0 0 14px;color:var(--mute);font-size:15px;flex:1}
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:32px;white-space:nowrap;margin-right:auto;line-height:1}
+.add{background:var(--or);color:#fff;border:0;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.add.on{background:var(--plum);color:var(--lime)}
+.peek{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:700}
+.pack{background:var(--lime);color:var(--plum)}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pack ul{margin:16px 0 0;padding-left:20px;font-size:17px}
+.pack li{margin:4px 0}
+.ticket{background:#fff;color:var(--plum);border-radius:26px;padding:28px;box-shadow:10px 10px 0 var(--plum)}
+.ticket .old{text-decoration:line-through;color:#6b6676;font-size:18px}
+.ticket .new{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(60px,9vw,96px);line-height:.95;white-space:nowrap}
+.ticket .save{display:inline-block;background:var(--or);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;margin:10px 0 18px}
+.ticket .add{font-size:17px;padding:12px 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps div{border-top:4px solid var(--or);padding-top:14px}
+.steps h3{font-size:28px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+footer{background:var(--plum);color:#d6d0e0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:26px;margin-bottom:8px}
+footer p{margin:4px 0}
+.note{font-size:13px;color:#a9a2b6;margin-top:24px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#120f19c0}
+.dh{display:flex;gap:16px;padding:22px 22px 0;align-items:start}
+.dh svg{width:120px;flex:none;border-radius:12px}
+.db{padding:16px 22px 22px}
+.db ol{padding-left:22px;margin:8px 0 16px}
+.x{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;flex:none;color:var(--ink)}
+.rut{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.rut td{padding:7px 0;border-bottom:1px solid var(--line)}
+.rut td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.cl{list-style:none;padding:0;margin:0 0 14px}
+.cl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cl button{background:none;border:0;color:var(--or);font-weight:700;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:8px 0 14px}
+.tip{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.mats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.mat{flex:0 0 30%;scroll-snap-align:start}.hero .top,.pack .wrap,.finder .wrap,.faqw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.mat{flex-basis:42%}.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:minmax(0,1fr)}.rec svg{width:100%}}
+@media(prefers-reduced-motion:reduce){.mat{transition:none}.mat:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">MOVÉ<span>CASA</span></a>
+  <a class="l" href="#planes">Planes</a>
+  <a class="l" href="#elegir">¿Cuál es para mí?</a>
+  <a class="l" href="#pack">Pack completo</a>
+  <a class="l" href="#faq">Preguntas</a>
+  <button class="cartbtn" id="cartBtn">Carrito (<span id="cc">0</span>)</button>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <h1>Entrená en casa, sin gimnasio y <em>sin elementos</em></h1>
+    <div>
+      <p>Rutinas paso a paso con el peso de tu cuerpo. Solo necesitás un espacio de 2 × 2 metros y entre 15 y 40 minutos al día.</p>
+      <div class="cta"><a class="b1" href="#planes">Ver los planes</a><a class="b2" href="#elegir">Encontrá tu rutina</a></div>
+    </div>
+  </div>
+  <div class="mats" id="mats" aria-label="Planes de entrenamiento"></div>
+  <ul class="facts">
+    <li><b>6</b>planes</li>
+    <li><b>Desde $3.900</b>pago único</li>
+    <li><b>0</b>elementos necesarios</li>
+    <li><b>15–40 min</b>por sesión</li>
+  </ul>
+</div></header>
+
+<section class="band finder" id="elegir"><div class="wrap">
+  <div>
+    <h2>¿No sabés por dónde empezar?</h2>
+    <p class="lead">Contanos tu nivel, tu objetivo y cuánto tiempo tenés. Te recomendamos el plan que mejor encaja.</p>
+    <div class="qs" id="qs"></div>
+  </div>
+  <div class="rec" id="rec" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="planes"><div class="wrap">
+  <h2>Todos los planes</h2>
+  <p class="lead">Cada plan trae un calendario semana a semana, cada ejercicio ilustrado con su explicación y una versión más fácil y otra más difícil.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrar por nivel"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band pack" id="pack"><div class="wrap">
+  <div>
+    <h2>Los 6 planes juntos, a menos de la mitad</h2>
+    <ul>
+      <li>Más de 6 meses de entrenamiento organizados en orden</li>
+      <li>Calendario anual imprimible para marcar tus días</li>
+      <li>Todas las actualizaciones que salgan, sin costo extra</li>
+    </ul>
+  </div>
+  <div class="ticket">
+    <div class="old" id="oldP"></div>
+    <div class="new" id="packP"></div>
+    <div class="save" id="saveP"></div>
+    <div><button class="add" id="packBtn">Agregar el pack</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Así de simple</h2>
+  <div class="steps">
+    <div><h3>Elegís tu plan</h3><p>Uno solo, varios o el pack completo. Pagás una vez, sin suscripción.</p></div>
+    <div><h3>Lo recibís al instante</h3><p>Te llega el PDF por email, para usarlo desde el celular o imprimirlo.</p></div>
+    <div><h3>Entrenás donde quieras</h3><p>En el living, la terraza o de viaje. Sin pesas, bandas ni máquinas.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqw">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿De verdad no necesito ningún elemento?</summary><p>No. Todos los ejercicios usan el peso del cuerpo. Como mucho, una silla firme o una toalla para apoyarte, que cualquiera tiene en casa.</p></details>
+    <details><summary>Nunca entrené, ¿puedo arrancar?</summary><p>Sí. “Arranque 21 días” está pensado para empezar de cero, y todos los planes muestran una versión más fácil de cada ejercicio.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Con tarjeta de débito o crédito, transferencia o Mercado Pago. Es un pago único, sin débitos automáticos.</p></details>
+    <details><summary>¿Cuánto tiempo tengo acceso?</summary><p>Para siempre: el PDF queda en tu correo y lo podés descargar las veces que quieras.</p></details>
+    <details><summary>¿Tengo que consultar a un médico antes?</summary><p>Si tenés una lesión, una condición de salud, estás embarazada o hace mucho que no hacés actividad física, consultá con un profesional antes de empezar.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>MOVÉCASA</h3><p>Entrenamiento en casa para todos los niveles.</p></div>
+  <div><h3>Contacto</h3><p>hola@movecasa.example</p><p>WhatsApp +54 9 11 5555-0187</p></div>
+  <div><h3>Seguinos</h3><p>Rutinas gratis todas las semanas en redes.</p></div>
+</div>
+<div class="wrap note">Planes, precios y datos de contacto de ejemplo: reemplazalos por los tuyos. Las rutinas no reemplazan la indicación de un profesional de la salud.</div>
+</footer>
+
+<dialog id="dlg"><div class="dh"><div id="dArt"></div><div><div class="chips" id="dChips"></div><h3 id="dTitle" style="font-size:32px"></h3></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><strong>Qué incluye</strong><ol id="dToc"></ol><strong>Rutina de muestra</strong><table class="rut" id="dRut"></table><p class="tip" id="dRutN"></p><div class="buy" style="margin-top:14px"><span class="price" id="dPrice"></span><button class="add" id="dAdd"></button></div></div></dialog>
+
+<dialog id="cart"><div class="dh"><h3 style="font-size:34px">Tu carrito</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><ul class="cl" id="cl"></ul><div class="tot"><span>Total</span><span id="ct"></span></div><p class="tip" id="ctip"></p><button class="b1" id="pay" style="border:0;width:100%">Ir al pago</button><p class="tip" id="payMsg" hidden>Esta landing es una muestra: conectá tu cobro (Mercado Pago, Hotmart o Tiendanube) para activar el pago y el envío automático del PDF.</p></div></dialog>
+
+<script>
+{
+const P=[
+ {id:"arr",t:"Arranque 21 días",lv:"Principiante",goal:"tono",min:15,wk:3,p:3900,bg:"#ffb4c8",fig:"#1e1a28",pose:"run",
+  d:"Tu primer plan: sesiones cortas para crear el hábito y aprender la técnica de cada ejercicio.",
+  inc:["21 sesiones de 15 minutos","Técnica de los 12 ejercicios base","Calendario para marcar tus días","Test de nivel al inicio y al final"],
+  r:[["Marcha en el lugar","1 min"],["Sentadilla a la silla","3 × 10"],["Flexiones contra la pared","3 × 8"],["Puente de glúteos","3 × 12"],["Plancha en rodillas","3 × 20 s"]],n:"Descanso de 45 s entre series."},
+ {id:"hiit",t:"HIIT 20 minutos",lv:"Intermedio",goal:"quemar",min:20,wk:4,p:4900,bg:"#cdf24a",fig:"#1e1a28",pose:"jack",
+  d:"Intervalos intensos para subir pulsaciones y gastar energía en poco tiempo.",
+  inc:["16 sesiones en 4 semanas","Formato 40 s de trabajo y 20 s de pausa","Versión de bajo impacto, sin saltos","Entrada en calor y vuelta a la calma"],
+  r:[["Jumping jacks","40 s"],["Sentadilla con salto","40 s"],["Escaladores","40 s"],["Burpees sin flexión","40 s"],["Skipping en el lugar","40 s"]],n:"4 vueltas, 20 s de pausa entre ejercicios."},
+ {id:"core",t:"Abdomen y core 30 días",lv:"Todos los niveles",goal:"tono",min:15,wk:4,p:4500,bg:"#1e1a28",fig:"#cdf24a",pose:"plank",
+  d:"Abdomen firme y espalda fuerte con planchas y trabajo de zona media.",
+  inc:["30 sesiones progresivas","Cuidado de la zona lumbar","3 niveles por ejercicio","Rutina exprés de 7 minutos"],
+  r:[["Plancha","3 × 30 s"],["Dead bug","3 × 10 por lado"],["Plancha lateral","2 × 20 s por lado"],["Crunch inverso","3 × 12"],["Superman","3 × 10"]],n:"Respirá sin trabar el aire en todo momento."},
+ {id:"pg",t:"Piernas y glúteos en casa",lv:"Intermedio",goal:"fuerza",min:30,wk:6,p:5900,bg:"#2ec4b6",fig:"#1e1a28",pose:"squat",
+  d:"Sentadillas, estocadas y puentes con progresiones para seguir mejorando sin pesas.",
+  inc:["18 sesiones en 6 semanas","Progresiones con tempo y pausas","Ejercicios a una pierna","Estiramientos de cadera"],
+  r:[["Sentadilla","4 × 15"],["Estocada atrás","3 × 10 por pierna"],["Puente a una pierna","3 × 10 por pierna"],["Sentadilla isométrica en pared","3 × 30 s"],["Patada de glúteo","3 × 15 por pierna"]],n:"Bajá en 3 segundos en cada sentadilla."},
+ {id:"fb",t:"Full Body 8 semanas",lv:"Avanzado",goal:"fuerza",min:40,wk:8,p:7900,bg:"#5b8cff",fig:"#fff",pose:"lunge",
+  d:"El plan más completo: fuerza, resistencia y movilidad para todo el cuerpo.",
+  inc:["32 sesiones en 8 semanas","Fases de base, fuerza y potencia","Registro de repeticiones para medir tu progreso","Semanas de descarga incluidas"],
+  r:[["Flexiones","4 × 12"],["Sentadilla búlgara (con silla)","3 × 10 por pierna"],["Fondos en silla","3 × 12"],["Estocada con salto","3 × 8 por pierna"],["Plancha con toque de hombros","3 × 16"]],n:"90 s de descanso entre ejercicios."},
+ {id:"mov",t:"Movilidad diaria",lv:"Todos los niveles",goal:"movilidad",min:15,wk:4,p:3900,bg:"#ffd23f",fig:"#1e1a28",pose:"stretch",
+  d:"Estiramientos y movilidad para soltar el cuerpo, ideal si pasás muchas horas sentado.",
+  inc:["4 rutinas de 15 minutos","Cuello, hombros, espalda y cadera","Rutina de 5 minutos para la oficina","Rutina para antes de dormir"],
+  r:[["Gato-camello","10 reps"],["Rotación torácica","8 por lado"],["Estocada con estiramiento de cadera","45 s por lado"],["Flexión lateral de pie","30 s por lado"],["Postura del niño","1 min"]],n:"Movimientos lentos y sin dolor."}
+];
+const PACK=14900,ALL=P.reduce((a,b)=>a+b.p,0);
+const ars=n=>"$"+n.toLocaleString("es-AR");
+const poses={
+ run:{h:[106,40],l:[[106,54,98,100],[104,64,124,82],[124,82,134,66],[104,64,86,82],[86,82,74,70],[98,100,124,118],[124,118,118,140],[98,100,82,126],[82,126,60,128]]},
+ jack:{h:[100,34],l:[[100,48,100,98],[100,58,72,28],[100,58,128,28],[100,98,74,140],[100,98,126,140]]},
+ plank:{h:[46,96],l:[[58,102,140,114],[60,104,60,138],[60,138,86,140],[140,114,178,138]]},
+ squat:{h:[90,58],l:[[94,72,110,108],[110,108,80,112],[80,112,86,140],[94,80,58,86],[110,108,88,118],[88,118,94,140]]},
+ lunge:{h:[100,30],l:[[100,44,100,92],[100,56,68,62],[100,56,132,62],[100,92,134,98],[134,98,136,140],[100,92,80,120],[80,120,52,140]]},
+ stretch:{h:[118,40],l:[[100,96,112,54],[110,60,150,30],[110,62,90,84],[100,96,76,140],[100,96,124,140]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=b=>{const q=poses[b.pose];return `<svg viewBox="0 0 200 150" role="img" aria-label="Ilustración de ${esc(b.t)}"><rect width="200" height="150" fill="${b.bg}"/><circle cx="160" cy="34" r="46" fill="#ffffff" opacity=".18"/><rect x="18" y="140" width="164" height="12" rx="6" fill="#00000030"/><g stroke="${b.fig}" stroke-width="13" stroke-linecap="round" fill="none">${q.l.map(s=>`<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}"/>`).join("")}</g><circle cx="${q.h[0]}" cy="${q.h[1]}" r="11" fill="${b.fig}"/></svg>`};
+let cart=[];try{cart=JSON.parse(localStorage.getItem("movecasa-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("movecasa-cart",JSON.stringify(cart))}catch(e){}};
+const $=id=>document.getElementById(id);
+let lv="Todos",cur=null;
+const Q=[{k:"nivel",t:"Tu nivel",o:["Principiante","Intermedio","Avanzado"]},{k:"obj",t:"Tu objetivo",o:["Quemar energía","Fuerza","Tonificar","Movilidad"]},{k:"tiempo",t:"Tiempo por día",o:["15 min","20–30 min","40 min"]}];
+const ans={nivel:"Principiante",obj:"Tonificar",tiempo:"15 min"};
+const recommend=()=>{
+ if(ans.obj==="Movilidad")return["mov","Ideal para soltar el cuerpo en pocos minutos, con cualquier nivel."];
+ if(ans.nivel==="Principiante")return ans.obj==="Tonificar"&&ans.tiempo!=="15 min"?["core","Fortalecés la zona media con ejercicios que se adaptan a tu nivel."]:["arr","Empezás de cero con sesiones cortas y técnica explicada."];
+ if(ans.obj==="Quemar energía")return["hiit","Intervalos de 20 minutos para moverte fuerte en poco tiempo."];
+ if(ans.obj==="Tonificar")return ans.tiempo==="15 min"?["core","Sesiones cortas que se notan en abdomen y postura."]:["pg","Piernas y glúteos firmes con progresiones sin pesas."];
+ return ans.nivel==="Avanzado"&&ans.tiempo==="40 min"?["fb","Tu cuerpo completo en 8 semanas con fases de fuerza y potencia."]:["pg","Fuerza en el tren inferior con sesiones de 30 minutos."];
+};
+const inCart=id=>cart.includes(id)||cart.includes("pack");
+const btn=id=>inCart(id)?"En el carrito ✓":"Agregar";
+const drawQ=()=>{$("qs").innerHTML=Q.map(q=>`<div><label>${q.t}</label><div class="opts">${q.o.map(o=>`<button class="opt" data-q="${q.k}" data-v="${o}" aria-pressed="${ans[q.k]===o}">${o}</button>`).join("")}</div></div>`).join("");
+ const [id,why]=recommend(),b=P.find(x=>x.id===id);
+ $("rec").innerHTML=`${art(b)}<div><div class="chips"><span class="chip">Te recomendamos</span></div><h3 style="font-size:34px">${esc(b.t)}</h3><p class="why">${esc(why)} ${b.wk} semanas · ${b.min} min por sesión.</p><div class="buy"><span class="price">${ars(b.p)}</span><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button><button class="peek" data-open="${b.id}">Ver muestra</button></div></div>`};
+$("mats").innerHTML=P.map(b=>`<button class="mat" data-open="${b.id}">${art(b)}<span>${esc(b.t)}</span><small>${ars(b.p)}</small></button>`).join("");
+const lvs=["Todos","Principiante","Intermedio","Avanzado"];
+const drawTabs=()=>{$("tabs").innerHTML=lvs.map(c=>`<button class="tab" data-lv="${c}" aria-pressed="${c===lv}">${c}</button>`).join("")};
+const drawGrid=()=>{$("grid").innerHTML=P.filter(b=>lv==="Todos"||b.lv===lv||b.lv==="Todos los niveles").map(b=>`<article class="item">${art(b)}<div class="in"><div class="chips"><span class="chip">${b.lv}</span><span class="chip">${b.wk} semanas</span><span class="chip">${b.min} min</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="buy"><span class="price">${ars(b.p)}</span><button class="peek" data-open="${b.id}">Ver muestra</button><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button></div></div></article>`).join("")};
+const total=()=>cart.includes("pack")?PACK:cart.reduce((a,id)=>a+(P.find(b=>b.id===id)?.p||0),0);
+const drawCart=()=>{
+ $("cc").textContent=cart.includes("pack")?6:cart.length;
+ $("cl").innerHTML=cart.length?cart.map(id=>{const b=id==="pack"?{t:"Pack completo (6 planes)",p:PACK}:P.find(x=>x.id===id);return `<li><span>${esc(b.t)}</span><span style="white-space:nowrap">${ars(b.p)} <button data-rm="${id}">Quitar</button></span></li>`}).join(""):`<li class="tip">Todavía no agregaste ningún plan.</li>`;
+ $("ct").textContent=ars(total());
+ $("ctip").textContent=!cart.includes("pack")&&total()>PACK?`Con el pack completo pagás ${ars(PACK)} y te llevás los 6 planes.`:"";
+ $("pay").disabled=!cart.length;$("pay").style.opacity=cart.length?1:.5;
+ $("packBtn").textContent=cart.includes("pack")?"El pack está en el carrito ✓":"Agregar el pack";
+};
+const fillDlg=b=>{cur=b;$("dArt").innerHTML=art(b);$("dChips").innerHTML=`<span class="chip">${b.lv}</span><span class="chip">${b.wk} semanas</span>`;$("dTitle").textContent=b.t;$("dToc").innerHTML=b.inc.map(x=>`<li>${esc(x)}</li>`).join("");$("dRut").innerHTML=b.r.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");$("dRutN").textContent=b.n;$("dPrice").textContent=ars(b.p);$("dAdd").textContent=inCart(b.id)?"En el carrito ✓":"Agregar al carrito";$("dAdd").className="add"+(inCart(b.id)?" on":"")};
+const redraw=()=>{save();drawGrid();drawQ();drawCart();if(cur)fillDlg(cur)};
+const add=id=>{if(id==="pack")cart=["pack"];else if(!inCart(id))cart.push(id);redraw()};
+$("oldP").textContent=`Por separado: ${ars(ALL)}`;$("packP").textContent=ars(PACK);$("saveP").textContent=`Ahorrás ${ars(ALL-PACK)}`;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,dialog");if(!t)return;
+ if(t.dataset.lv){lv=t.dataset.lv;drawTabs();drawGrid()}
+ else if(t.dataset.q){ans[t.dataset.q]=t.dataset.v;drawQ()}
+ else if(t.dataset.add)add(t.dataset.add);
+ else if(t.dataset.open){fillDlg(P.find(b=>b.id===t.dataset.open));$("dlg").showModal()}
+ else if(t.dataset.rm){cart=cart.filter(x=>x!==t.dataset.rm);redraw()}
+ else if(t.hasAttribute("data-close"))t.closest("dialog").close();
+ else if(t.id==="dAdd")add(cur.id);
+ else if(t.id==="packBtn"){add("pack");$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="cartBtn"){$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="pay")$("payMsg").hidden=false;
+ else if(t.tagName==="DIALOG"&&e.target===t)t.close();
+});
+$("dlg").addEventListener("close",()=>{cur=null});
+drawTabs();drawGrid();drawQ();drawCart();
+}
+</script>
+</body>
+</html>

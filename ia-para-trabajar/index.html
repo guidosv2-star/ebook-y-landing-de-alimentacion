@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA al Trabajo</title>
+<meta name="claude:search" content="Landing page en español para vender guías y packs de prompts de inteligencia artificial para el trabajo y para emprender, con precios en pesos argentinos de ticket medio. Muestra seis productos ilustrados (IA desde cero, prompts para vender, contenido para redes, IA para Excel, atención al cliente y automatización), un buscador según tu objetivo, prompts de muestra para copiar, pack completo con descuento y carrito. Tienda de infoproductos de ChatGPT, Claude y Gemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: premium but approachable shop landing for AI-at-work guides, mid-price
+   IDEA a chat window at night: each product is a glowing card like a reply bubble in a dark app
+   PICTURE six illustrated covers (chat bubbles, sparkle, post calendar, spreadsheet formula, headset, connected nodes)
+   COLOUR plum-black ground in both themes, white ink, rose accent, dusk lilac support, peach and mint touches
+   TYPE Inter Tight 300 very large + Inter Tight 800 for prices, Inter text
+   LAYOUT big light title across the top, six cards full width beneath; phone: title, swipeable cards, buttons */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--ink:#ffffff;--mute:#c9b9d3;--rose:#ff8fa3;--dusk:#8f7aa8;--peach:#ffc9a8;--mint:#9ff0cf;--line:#3a2742;--card:#22152a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1,h2{font-weight:300}
+h3{font-weight:600}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:#1a0f1fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--rose)}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:600}
+nav a.l:hover{color:#fff}
+.cartbtn{background:var(--rose);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.hero{padding-bottom:36px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:end}
+.hero h1{font-size:clamp(42px,6vw,80px)}
+.hero h1 b{font-weight:800}
+.hero p{font-size:18px;margin:0 0 18px;max-width:54ch;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b1,.b2{border-radius:999px;padding:12px 24px;min-height:48px;font-weight:700;border:2px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b1{background:var(--rose);color:var(--bg)}
+.b1:hover{background:#ffa7b7}
+.b2{border-color:var(--dusk);color:#fff}
+.b2:hover{border-color:#fff}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:40px}
+.cd{border:0;padding:0;background:none;text-align:left;color:#fff;transition:transform .25s}
+.cd:hover{transform:translateY(-6px)}
+.cd svg{display:block;width:100%;height:auto;border-radius:18px}
+.cd span{display:block;font-weight:600;margin-top:12px;font-size:15px;line-height:1.25}
+.cd small{display:block;color:var(--rose);font-size:15px;font-weight:700}
+.facts{display:flex;gap:36px;flex-wrap:wrap;margin:34px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:36px;line-height:1.1}
+.facts li{color:var(--mute);font-size:15px}
+h2{font-size:clamp(34px,4.4vw,56px)}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0;font-size:17px}
+.finder{background:var(--bg2)}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.qs{display:grid;gap:16px;margin-top:22px}
+.qs label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:transparent;color:#fff;border:1.5px solid var(--dusk);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.opt[aria-pressed=true]{background:#fff;color:var(--bg);border-color:#fff}
+.rec{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center}
+.rec svg{width:170px;border-radius:14px}
+.rec .why{color:var(--mute);font-size:15px;margin:6px 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tab{border:1.5px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--rose);color:var(--bg);border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-rows:auto 1fr}
+.item svg{width:100%;height:auto;border-radius:14px;display:block}
+.item .in{padding:14px 4px 2px;display:flex;flex-direction:column}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chip.hot{color:var(--bg);background:var(--peach);border-color:var(--peach)}
+.item h3{font-size:23px;margin-bottom:6px}
+.item p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.item ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:14px;flex:1}
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:28px;white-space:nowrap;margin-right:auto;line-height:1}
+.price small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.add{background:var(--rose);color:var(--bg);border:0;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.add.on{background:transparent;color:var(--mint);border:1.5px solid var(--mint)}
+.peek{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:600}
+.pack{background:var(--rose);color:var(--bg)}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pack h2{font-weight:600}
+.pack ul{margin:16px 0 0;padding-left:20px;font-size:17px}
+.pack li{margin:4px 0}
+.ticket{background:var(--bg);color:#fff;border-radius:26px;padding:28px}
+.ticket .old{text-decoration:line-through;color:var(--mute);font-size:18px}
+.ticket .new{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(52px,8vw,84px);line-height:1;white-space:nowrap}
+.ticket .cuo{color:var(--mute);margin-top:6px}
+.ticket .save{display:inline-block;background:var(--mint);color:var(--bg);border-radius:999px;padding:4px 14px;font-weight:700;margin:12px 0 18px}
+.ticket .add{font-size:17px;padding:12px 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps div{border-top:2px solid var(--rose);padding-top:14px}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+footer{background:#120a16;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer p{margin:4px 0}
+.note{font-size:13px;margin-top:24px}
+dialog{border:1px solid var(--line);border-radius:22px;padding:0;max-width:min(580px,94vw);width:100%;background:var(--bg);color:#fff;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#0b050dcc}
+.dh{display:flex;gap:16px;padding:22px 22px 0;align-items:start}
+.dh svg{width:120px;flex:none;border-radius:12px}
+.db{padding:16px 22px 22px}
+.db ol{padding-left:22px;margin:8px 0 16px;color:var(--mute)}
+.x{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;flex:none;color:#fff}
+.prompt{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px;white-space:pre-wrap;font-size:15px;color:#f1e7f5}
+.copy{background:transparent;border:1.5px solid var(--dusk);color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;margin-top:8px}
+.cl{list-style:none;padding:0;margin:0 0 14px}
+.cl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cl button{background:none;border:0;color:var(--rose);font-weight:700;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:8px 0 4px}
+.tip{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cd{flex:0 0 30%;scroll-snap-align:start}.hero .top,.pack .wrap,.finder .wrap,.faqw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.cd{flex-basis:42%}.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:minmax(0,1fr)}.rec svg{width:100%}}
+@media(prefers-reduced-motion:reduce){.cd{transition:none}.cd:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">IA al <span>Trabajo</span></a>
+  <a class="l" href="#productos">Guías</a>
+  <a class="l" href="#elegir">¿Cuál es para mí?</a>
+  <a class="l" href="#pack">Pack completo</a>
+  <a class="l" href="#faq">Preguntas</a>
+  <button class="cartbtn" id="cartBtn">Carrito (<span id="cc">0</span>)</button>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <h1>Hacé en <b>una hora</b> lo que hoy te lleva el día entero</h1>
+    <div>
+      <p>Guías prácticas y prompts listos para copiar y pegar. Usá ChatGPT, Claude o Gemini para vender más, crear contenido, armar planillas y atender clientes.</p>
+      <div class="cta"><a class="b1" href="#productos">Ver las guías</a><a class="b2" href="#elegir">Encontrá la tuya</a></div>
+    </div>
+  </div>
+  <div class="cards" id="cards" aria-label="Guías"></div>
+  <ul class="facts">
+    <li><b>6</b>guías prácticas</li>
+    <li><b>+400</b>prompts listos para usar</li>
+    <li><b>3</b>herramientas: ChatGPT, Claude y Gemini</li>
+    <li><b>Acceso</b>de por vida</li>
+  </ul>
+</div></header>
+
+<section class="band finder" id="elegir"><div class="wrap">
+  <div>
+    <h2>¿Qué querés resolver con IA?</h2>
+    <p class="lead">Elegí tu objetivo y tu nivel. Te decimos por dónde empezar.</p>
+    <div class="qs" id="qs"></div>
+  </div>
+  <div class="rec" id="rec" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="productos"><div class="wrap">
+  <h2>Todas las guías</h2>
+  <p class="lead">Cada guía combina explicaciones cortas, casos reales de negocios chicos y prompts listos para adaptar a tu rubro.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrar por nivel"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band pack" id="pack"><div class="wrap">
+  <div>
+    <h2>El pack completo: las 6 guías y todos los prompts</h2>
+    <ul>
+      <li>Ruta de 60 días para incorporar la IA a tu trabajo</li>
+      <li>Biblioteca de prompts en Notion, ordenada por tarea</li>
+      <li>Actualizaciones cuando cambien las herramientas, sin costo extra</li>
+    </ul>
+  </div>
+  <div class="ticket">
+    <div class="old" id="oldP"></div>
+    <div class="new" id="packP"></div>
+    <div class="cuo" id="cuoP"></div>
+    <div class="save" id="saveP"></div>
+    <div><button class="add" id="packBtn">Agregar el pack</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+    <div><h3>Elegís tu guía</h3><p>Una, varias o el pack completo. Pagás una sola vez y podés hacerlo en cuotas.</p></div>
+    <div><h3>Accedés al instante</h3><p>Te llegan el PDF y la biblioteca de prompts por email.</p></div>
+    <div><h3>Lo aplicás hoy mismo</h3><p>Cada capítulo termina con una tarea de 20 minutos para hacer con tu propio negocio o trabajo.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqw">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿Necesito saber de tecnología?</summary><p>No. “IA desde cero” arranca por crear la cuenta y escribir tu primer pedido. Todo se explica paso a paso.</p></details>
+    <details><summary>¿Tengo que pagar ChatGPT, Claude o Gemini?</summary><p>No es obligatorio: todo funciona con las versiones gratuitas. En las guías avanzadas te indicamos qué cambia con una versión paga.</p></details>
+    <details><summary>¿Sirve para mi rubro?</summary><p>Los ejemplos cubren comercios, profesionales independientes, servicios y emprendimientos online. Cada prompt trae indicaciones para adaptarlo.</p></details>
+    <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí, con tarjeta de crédito a través de Mercado Pago, según las promociones vigentes de tu banco.</p></details>
+    <details><summary>¿Y si no me sirve?</summary><p>Tenés 7 días para pedir la devolución escribiendo al correo de contacto.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>IA al Trabajo</h3><p>Inteligencia artificial práctica para trabajar y emprender.</p></div>
+  <div><h3>Contacto</h3><p>hola@iaaltrabajo.example</p><p>WhatsApp +54 9 11 5555-0129</p></div>
+  <div><h3>Seguinos</h3><p>Un prompt nuevo cada semana en redes.</p></div>
+</div>
+<div class="wrap note">Guías, precios y datos de contacto de ejemplo: reemplazalos por los tuyos. ChatGPT, Claude y Gemini son marcas de sus respectivos dueños; este sitio no está afiliado a ellos.</div>
+</footer>
+
+<dialog id="dlg"><div class="dh"><div id="dArt"></div><div><div class="chips" id="dChips"></div><h3 id="dTitle" style="font-size:26px"></h3></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><strong>Índice</strong><ol id="dToc"></ol><strong>Prompt de muestra</strong><div class="prompt" id="dPrompt"></div><button class="copy" id="copyBtn">Copiar prompt</button><div class="buy" style="margin-top:16px"><span class="price" id="dPrice"></span><button class="add" id="dAdd"></button></div></div></dialog>
+
+<dialog id="cart"><div class="dh"><h3 style="font-size:28px">Tu carrito</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><ul class="cl" id="cl"></ul><div class="tot"><span>Total</span><span id="ct"></span></div><p class="tip" id="ccuo"></p><p class="tip" id="ctip"></p><button class="b1" id="pay" style="border:0;width:100%">Ir al pago</button><p class="tip" id="payMsg" hidden>Esta landing es una muestra: conectá tu cobro (Mercado Pago, Hotmart o Tiendanube) para activar el pago en cuotas y el envío automático de los archivos.</p></div></dialog>
+
+<script>
+{
+const P=[
+ {id:"cero",t:"IA desde cero para tu trabajo",lv:"Principiante",p:14900,bg:"#ff8fa3",art:"chat",hot:"Más vendida",
+  d:"Aprendé a pedirle a la IA lo que necesitás y a obtener respuestas útiles.",
+  bul:["Cómo escribir un buen prompt","Emails, resúmenes e informes","100 prompts para el día a día"],
+  toc:["Qué es la IA y qué puede hacer por vos","Crear tu cuenta y primeros pasos","La fórmula de un buen prompt","Escribir emails, resúmenes e informes","Errores comunes y cómo verificar respuestas","100 prompts para el día a día"],
+  pr:"Actuá como asistente administrativo. Resumí este email en 3 puntos y proponé una respuesta breve y amable que confirme la reunión del jueves a las 10. Email: [pegá el texto acá]"},
+ {id:"vender",t:"300 prompts para vender más",lv:"Principiante",p:12900,bg:"#ffc9a8",art:"spark",
+  d:"Textos de venta, respuestas a objeciones y ofertas para tu negocio.",
+  bul:["Descripciones de producto","Mensajes de WhatsApp que venden","Respuestas a “está caro”"],
+  toc:["Conocer a tu cliente ideal con IA","Descripciones de productos y servicios","Mensajes de venta por WhatsApp","Responder objeciones","Promociones y lanzamientos","Seguimiento de clientes"],
+  pr:"Soy dueño de [tu negocio]. Un cliente me escribió “está caro”. Dame 3 respuestas por WhatsApp, cortas y cálidas, que muestren el valor del producto sin bajar el precio."},
+ {id:"redes",t:"Contenido para redes en 30 días",lv:"Intermedio",p:18900,bg:"#9ff0cf",art:"cal",
+  d:"Un mes de publicaciones, guiones de reels y textos, planificado con IA.",
+  bul:["Calendario de 30 días","Guiones para reels","Ideas de carruseles"],
+  toc:["Definir tu tono y tus pilares de contenido","Calendario mensual en una hora","Guiones para reels y videos cortos","Carruseles que se guardan","Textos y hashtags","Reciclar contenido"],
+  pr:"Tengo una cuenta de Instagram de [rubro] para [público]. Armá un calendario de 7 publicaciones: para cada día, el formato (reel, carrusel o historia), la idea y un gancho para los primeros 3 segundos."},
+ {id:"excel",t:"IA para Excel y Google Sheets",lv:"Intermedio",p:16900,bg:"#b9a6d3",art:"sheet",
+  d:"Fórmulas, tablas y reportes sin saber programar: se los pedís a la IA.",
+  bul:["Fórmulas explicadas","Tablas dinámicas y gráficos","Planillas de stock y ventas"],
+  toc:["Pedir fórmulas y entenderlas","Limpiar y ordenar datos","Tablas dinámicas y gráficos","Planilla de stock y ventas","Reportes mensuales automáticos"],
+  pr:"Tengo en Google Sheets la columna A con fechas y la columna B con montos de venta. Escribime una fórmula que sume las ventas del mes actual y explicame qué hace cada parte."},
+ {id:"aten",t:"Atención al cliente con IA",lv:"Intermedio",p:21900,bg:"#ffe3ea",art:"head",
+  d:"Respuestas rápidas, preguntas frecuentes y reseñas, con el tono de tu marca.",
+  bul:["Respuestas guardadas para WhatsApp","Manejo de reclamos","Respuestas a reseñas"],
+  toc:["Definir el tono de tu marca","Base de preguntas frecuentes","Respuestas rápidas para WhatsApp e Instagram","Reclamos y clientes enojados","Responder reseñas","Medir y mejorar"],
+  pr:"Escribí una respuesta pública a esta reseña negativa de Google, en tono profesional y empático, de menos de 60 palabras, que ofrezca resolverlo por privado: [pegá la reseña]"},
+ {id:"auto",t:"Automatizá tu negocio con IA",lv:"Avanzado",p:29900,bg:"#8f7aa8",art:"nodes",hot:"La más completa",
+  d:"Conectá formularios, planillas, emails y la IA para que las tareas se hagan solas.",
+  bul:["Flujos con Zapier y Make","Formularios que cargan planillas","Emails automáticos con IA"],
+  toc:["Qué conviene automatizar","Herramientas sin código: Zapier y Make","Formulario → planilla → email","Clasificar consultas con IA","Reportes semanales automáticos","5 automatizaciones listas para copiar"],
+  pr:"Clasificá este mensaje de un cliente en una de estas categorías: consulta de precio, reclamo, pedido o otro. Respondé solo con la categoría y una urgencia de 1 a 3. Mensaje: [texto]"}
+];
+const PACK=59900,ALL=P.reduce((a,b)=>a+b.p,0),CU=3;
+const ars=n=>"$"+Math.round(n).toLocaleString("es-AR");
+const W="#1a0f1f";
+const A={
+ chat:`<rect x="30" y="34" width="104" height="46" rx="18" fill="${W}"/><path d="M52 78l-8 16 22-14z" fill="${W}"/><rect x="46" y="50" width="60" height="6" rx="3" fill="#ff8fa3"/><rect x="46" y="62" width="40" height="6" rx="3" fill="#ff8fa3" opacity=".6"/><rect x="74" y="88" width="98" height="40" rx="16" fill="#fff"/><path d="M152 126l10 14-22-12z" fill="#fff"/>${[0,1,2].map(k=>`<circle cx="${104+k*18}" cy="108" r="5" fill="${W}"/>`).join("")}`,
+ spark:`<path d="M84 20c4 34 16 46 50 50-34 4-46 16-50 50-4-34-16-46-50-50 34-4 46-16 50-50z" fill="${W}"/><path d="M148 82c2 18 8 24 26 26-18 2-24 8-26 26-2-18-8-24-26-26 18-2 24-8 26-26z" fill="#fff"/><circle cx="150" cy="38" r="6" fill="#fff"/>`,
+ cal:`<rect x="36" y="26" width="128" height="104" rx="12" fill="#fff"/><rect x="36" y="26" width="128" height="24" rx="12" fill="${W}"/>${Array.from({length:12},(_,k)=>`<rect x="${46+(k%4)*29}" y="${58+Math.floor(k/4)*23}" width="22" height="17" rx="4" fill="${[3,6,9].includes(k)?"#ff8fa3":k%2?"#e8dff0":"#9ff0cf"}"/>`).join("")}<path d="M128 104l14 8-14 8z" fill="${W}"/>`,
+ sheet:`<rect x="30" y="30" width="140" height="96" rx="10" fill="#fff"/><rect x="30" y="30" width="140" height="22" rx="10" fill="${W}"/><text x="42" y="46" font-family="Inter Tight,sans-serif" font-weight="800" font-size="12" fill="#9ff0cf">=SUMAR.SI( )</text>${[0,1,2,3].map(r=>`<path d="M30 ${70+r*14}h140" stroke="#d9cde3" stroke-width="2"/>`).join("")}<path d="M76 52v74M122 52v74" stroke="#d9cde3" stroke-width="2"/>${[24,40,30,52].map((h,k)=>`<rect x="${130+k*9}" y="${120-h}" width="6" height="${h}" rx="2" fill="#ff8fa3"/>`).join("")}`,
+ head:`<path d="M56 92a44 44 0 0 1 88 0" stroke="${W}" stroke-width="10" fill="none"/><rect x="42" y="84" width="24" height="36" rx="10" fill="${W}"/><rect x="134" y="84" width="24" height="36" rx="10" fill="${W}"/><path d="M146 120q0 18-30 18" stroke="${W}" stroke-width="6" fill="none"/><circle cx="112" cy="138" r="7" fill="#ff8fa3"/><rect x="74" y="64" width="52" height="30" rx="12" fill="#fff"/><path d="M88 80l8 6 14-12" stroke="#ff8fa3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ nodes:`<path d="M50 50L100 78L150 46M100 78L72 120M100 78L140 116" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>${[[50,50,"#ffc9a8"],[150,46,"#9ff0cf"],[72,120,"#ff8fa3"],[140,116,"#fff"]].map(n=>`<rect x="${n[0]-16}" y="${n[1]-16}" width="32" height="32" rx="9" fill="${n[2]}"/>`).join("")}<circle cx="100" cy="78" r="22" fill="${W}"/><path d="M100 64c2 10 4 12 14 14-10 2-12 4-14 14-2-10-4-12-14-14 10-2 12-4 14-14z" fill="#ff8fa3"/>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=b=>`<svg viewBox="0 0 200 150" role="img" aria-label="Portada de ${esc(b.t)}"><rect width="200" height="150" fill="${b.bg}"/><circle cx="182" cy="10" r="46" fill="#fff" opacity=".2"/>${A[b.art]}</svg>`;
+let cart=[];try{cart=JSON.parse(localStorage.getItem("iatrabajo-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("iatrabajo-cart",JSON.stringify(cart))}catch(e){}};
+const $=id=>document.getElementById(id);
+let lv="Todos",cur=null;
+const Q=[{k:"obj",t:"Quiero…",o:["Empezar a usar IA","Vender más","Crear contenido","Ordenar planillas","Atender mejor a mis clientes","Automatizar tareas"]},{k:"niv",t:"Hoy uso la IA…",o:["Nunca o casi nunca","A veces","Todos los días"]}];
+const ans={obj:"Vender más",niv:"A veces"};
+const MAP={"Empezar a usar IA":"cero","Vender más":"vender","Crear contenido":"redes","Ordenar planillas":"excel","Atender mejor a mis clientes":"aten","Automatizar tareas":"auto"};
+const recommend=()=>{let id=MAP[ans.obj];
+ if(ans.niv==="Nunca o casi nunca"&&id!=="cero"&&id!=="vender")return[id,"Te conviene sumarla al pack o empezar antes por “IA desde cero”: este plan da por sabido lo básico."];
+ const w={cero:"Vas a pasar de probar a usarla todos los días con resultados concretos.",vender:"Prompts listos para copiar en tu próxima conversación con un cliente.",redes:"Un mes entero de contenido planificado en una tarde.",excel:"Le pedís la fórmula en castellano y la IA te la escribe.",aten:"Respondés más rápido sin perder el tono de tu marca.",auto:"Las tareas repetitivas se hacen solas mientras vos atendés el negocio."};
+ return[id,w[id]]};
+const inCart=id=>cart.includes(id)||cart.includes("pack");
+const btn=id=>inCart(id)?"En el carrito ✓":"Agregar";
+const priceH=p=>`${ars(p)}<small>o ${CU} cuotas de ${ars(p/CU)}</small>`;
+const drawQ=()=>{$("qs").innerHTML=Q.map(q=>`<div><label>${q.t}</label><div class="opts">${q.o.map(o=>`<button class="opt" data-q="${q.k}" data-v="${o}" aria-pressed="${ans[q.k]===o}">${o}</button>`).join("")}</div></div>`).join("");
+ const [id,why]=recommend(),b=P.find(x=>x.id===id);
+ $("rec").innerHTML=`${art(b)}<div><div class="chips"><span class="chip hot">Te recomendamos</span></div><h3 style="font-size:28px">${esc(b.t)}</h3><p class="why">${esc(why)}</p><div class="buy"><span class="price">${priceH(b.p)}</span><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button><button class="peek" data-open="${b.id}">Ver muestra</button></div></div>`};
+$("cards").innerHTML=P.map(b=>`<button class="cd" data-open="${b.id}">${art(b)}<span>${esc(b.t)}</span><small>${ars(b.p)}</small></button>`).join("");
+const lvs=["Todos","Principiante","Intermedio","Avanzado"];
+const drawTabs=()=>{$("tabs").innerHTML=lvs.map(c=>`<button class="tab" data-lv="${c}" aria-pressed="${c===lv}">${c}</button>`).join("")};
+const drawGrid=()=>{$("grid").innerHTML=P.filter(b=>lv==="Todos"||b.lv===lv).map(b=>`<article class="item">${art(b)}<div class="in"><div class="chips">${b.hot?`<span class="chip hot">${b.hot}</span>`:""}<span class="chip">${b.lv}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><ul>${b.bul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="buy"><span class="price">${priceH(b.p)}</span><button class="peek" data-open="${b.id}">Ver muestra</button><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button></div></div></article>`).join("")};
+const total=()=>cart.includes("pack")?PACK:cart.reduce((a,id)=>a+(P.find(b=>b.id===id)?.p||0),0);
+const drawCart=()=>{
+ $("cc").textContent=cart.includes("pack")?6:cart.length;
+ $("cl").innerHTML=cart.length?cart.map(id=>{const b=id==="pack"?{t:"Pack completo (6 guías)",p:PACK}:P.find(x=>x.id===id);return `<li><span>${esc(b.t)}</span><span style="white-space:nowrap">${ars(b.p)} <button data-rm="${id}">Quitar</button></span></li>`}).join(""):`<li class="tip">Todavía no agregaste ninguna guía.</li>`;
+ $("ct").textContent=ars(total());
+ $("ccuo").textContent=total()?`o ${CU} cuotas de ${ars(total()/CU)}`:"";
+ $("ctip").textContent=!cart.includes("pack")&&total()>PACK?`Con el pack completo pagás ${ars(PACK)} y te llevás las 6 guías.`:"";
+ $("pay").disabled=!cart.length;$("pay").style.opacity=cart.length?1:.5;
+ $("packBtn").textContent=cart.includes("pack")?"El pack está en el carrito ✓":"Agregar el pack";
+};
+const fillDlg=b=>{cur=b;$("dArt").innerHTML=art(b);$("dChips").innerHTML=`<span class="chip">${b.lv}</span>`;$("dTitle").textContent=b.t;$("dToc").innerHTML=b.toc.map(x=>`<li>${esc(x)}</li>`).join("");$("dPrompt").textContent=b.pr;$("copyBtn").textContent="Copiar prompt";$("dPrice").innerHTML=priceH(b.p);$("dAdd").textContent=inCart(b.id)?"En el carrito ✓":"Agregar al carrito";$("dAdd").className="add"+(inCart(b.id)?" on":"")};
+const redraw=()=>{save();drawGrid();drawQ();drawCart();if(cur)fillDlg(cur)};
+const add=id=>{if(id==="pack")cart=["pack"];else if(!inCart(id))cart.push(id);redraw()};
+$("oldP").textContent=`Por separado: ${ars(ALL)}`;$("packP").textContent=ars(PACK);$("cuoP").textContent=`o ${CU} cuotas de ${ars(PACK/CU)}`;$("saveP").textContent=`Ahorrás ${ars(ALL-PACK)}`;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,dialog");if(!t)return;
+ if(t.dataset.lv){lv=t.dataset.lv;drawTabs();drawGrid()}
+ else if(t.dataset.q){ans[t.dataset.q]=t.dataset.v;drawQ()}
+ else if(t.dataset.add)add(t.dataset.add);
+ else if(t.dataset.open){fillDlg(P.find(b=>b.id===t.dataset.open));$("dlg").showModal()}
+ else if(t.dataset.rm){cart=cart.filter(x=>x!==t.dataset.rm);redraw()}
+ else if(t.hasAttribute("data-close"))t.closest("dialog").close();
+ else if(t.id==="dAdd")add(cur.id);
+ else if(t.id==="copyBtn"){navigator.clipboard?.writeText(cur.pr).then(()=>{t.textContent="¡Copiado!"},()=>{t.textContent="Seleccioná el texto para copiarlo"})}
+ else if(t.id==="packBtn"){add("pack");$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="cartBtn"){$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="pay")$("payMsg").hidden=false;
+ else if(t.tagName==="DIALOG"&&e.target===t)t.close();
+});
+$("dlg").addEventListener("close",()=>{cur=null});
+drawTabs();drawGrid();drawQ();drawCart();
+}
+</script>
+</body>
+</html>

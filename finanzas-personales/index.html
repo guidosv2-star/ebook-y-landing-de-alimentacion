@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plata Ordenada</title>
+<meta name="claude:search" content="Landing page en español para vender guías y planillas de finanzas personales con precios en pesos argentinos: presupuesto, salir de deudas de tarjeta, ahorro e inversión desde cero, planilla de gastos, finanzas en pareja y monotributo para emprendedores. Portadas ilustradas con alcancía, tarjeta, gráfico y planilla; buscador de guía según tu situación, pack completo con descuento y carrito. Tienda de infoproductos de educación financiera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: confident, friendly shop landing for affordable money guides
+   IDEA a wallet spread open: each guide is a bright card, like credit cards and bills fanned on a table
+   PICTURE six illustrated covers (piggy bank, cut card, rising chart, spreadsheet, two coins, shop receipt)
+   COLOUR electric blue ground for the first screen, white below, sunny yellow accent, coral and mint support
+   TYPE Sora 800 display + Inter text
+   LAYOUT title and pitch across the top, six cards full width beneath; phone: title, swipeable cards, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#121630,#eef0fa);--mute:light-dark(#555b78,#a9aec8);--blue:light-dark(#2b59ff,#2347d6);--deep:#121630;--yel:#ffe14d;--cor:#ff7a6b;--mint:#5ee6b0;--card:light-dark(#f4f6fd,#171b2e);--line:light-dark(#e0e4f3,#2a3050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--yel)}
+nav a.l{text-decoration:none;opacity:.85;font-weight:600}
+nav a.l:hover{opacity:1}
+.cartbtn{background:var(--yel);color:var(--deep);border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.hero{background:var(--blue);color:#fff;padding-bottom:36px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,68px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:18px;margin:0 0 18px;max-width:56ch;color:#e6ecff}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b1,.b2{border-radius:999px;padding:12px 24px;min-height:48px;font-weight:700;border:2px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b1{background:var(--yel);color:var(--deep)}
+.b1:hover{filter:brightness(1.05)}
+.b2{border-color:#fff;color:#fff}
+.b2:hover{background:#ffffff1f}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:36px}
+.cd{border:0;padding:0;background:none;text-align:left;transition:transform .25s}
+.cd:nth-child(odd){transform:rotate(-2deg)}.cd:nth-child(even){transform:rotate(2deg)}
+.cd:hover{transform:translateY(-6px) rotate(0)}
+.cd svg{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 6px 0 #0000002e}
+.cd span{display:block;color:#fff;font-weight:700;margin-top:12px;font-size:15px;line-height:1.25}
+.cd small{display:block;color:#cdd8ff;font-size:14px;font-weight:600}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin:30px 0 0;padding:0;list-style:none;color:#e6ecff}
+.facts b{display:block;font-family:Sora,sans-serif;font-size:32px;line-height:1.1;color:#fff}
+.facts li{font-weight:600;font-size:15px}
+h2{font-size:clamp(32px,4vw,48px)}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0;font-size:17px}
+.finder{background:var(--deep);color:#fff}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.finder .lead{color:#c5cae0}
+.qs{display:grid;gap:16px;margin-top:22px}
+.qs label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:transparent;color:#fff;border:2px solid #ffffff40;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.opt[aria-pressed=true]{background:var(--yel);color:var(--deep);border-color:var(--yel)}
+.rec{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center}
+.rec svg{width:160px;border-radius:14px}
+.rec .why{color:var(--mute);font-size:15px;margin:6px 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tab{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-rows:auto 1fr}
+.item svg{width:100%;height:auto;border-radius:14px;display:block}
+.item .in{padding:14px 4px 2px;display:flex;flex-direction:column}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.item h3{font-size:22px;margin-bottom:6px}
+.item p{margin:0 0 14px;color:var(--mute);font-size:15px;flex:1}
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:Sora,sans-serif;font-weight:800;font-size:26px;white-space:nowrap;margin-right:auto}
+.add{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.add.on{background:var(--deep);color:var(--yel)}
+.peek{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:600}
+.pack{background:var(--yel);color:var(--deep)}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pack ul{margin:16px 0 0;padding-left:20px;font-size:17px}
+.pack li{margin:4px 0}
+.ticket{background:#fff;color:var(--deep);border-radius:26px;padding:28px;box-shadow:10px 10px 0 var(--deep)}
+.ticket .old{text-decoration:line-through;color:#6a6f88;font-size:18px}
+.ticket .new{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(52px,8vw,84px);line-height:1;white-space:nowrap}
+.ticket .save{display:inline-block;background:var(--cor);color:var(--deep);border-radius:999px;padding:4px 14px;font-weight:700;margin:10px 0 18px}
+.ticket .add{font-size:17px;padding:12px 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps div{border-top:4px solid var(--blue);padding-top:14px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+footer{background:var(--deep);color:#c5cae0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer p{margin:4px 0}
+.note{font-size:13px;color:#9aa0bd;margin-top:24px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#0a0d1cc0}
+.dh{display:flex;gap:16px;padding:22px 22px 0;align-items:start}
+.dh svg{width:120px;flex:none;border-radius:12px}
+.db{padding:16px 22px 22px}
+.db ol{padding-left:22px;margin:8px 0 16px}
+.x{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;flex:none;color:var(--ink)}
+.smp{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.smp td{padding:7px 0;border-bottom:1px solid var(--line)}
+.smp td:last-child{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.cl{list-style:none;padding:0;margin:0 0 14px}
+.cl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cl button{background:none;border:0;color:var(--blue);font-weight:700;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:8px 0 14px}
+.tip{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px}.cd{flex:0 0 30%;scroll-snap-align:start}.hero .top,.pack .wrap,.finder .wrap,.faqw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.cd{flex-basis:42%}.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:minmax(0,1fr)}.rec svg{width:100%}}
+@media(prefers-reduced-motion:reduce){.cd{transition:none}.cd:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">Plata<span>Ordenada</span></a>
+  <a class="l" href="#guias">Guías</a>
+  <a class="l" href="#elegir">¿Cuál es para mí?</a>
+  <a class="l" href="#pack">Pack completo</a>
+  <a class="l" href="#faq">Preguntas</a>
+  <button class="cartbtn" id="cartBtn">Carrito (<span id="cc">0</span>)</button>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <h1>Que la plata te <em>alcance</em>, y que te sobre para ahorrar</h1>
+    <div>
+      <p>Guías paso a paso y planillas listas para usar: armá tu presupuesto, salí de las deudas de la tarjeta y aprendé a ahorrar e invertir en pesos y en dólares.</p>
+      <div class="cta"><a class="b1" href="#guias">Ver las guías</a><a class="b2" href="#elegir">Encontrá la tuya</a></div>
+    </div>
+  </div>
+  <div class="cards" id="cards" aria-label="Guías"></div>
+  <ul class="facts">
+    <li><b>6</b>guías + planillas</li>
+    <li><b>Desde $3.900</b>pago único</li>
+    <li><b>Sin</b>conocimientos previos</li>
+    <li><b>Ejemplos</b>en pesos reales</li>
+  </ul>
+</div></header>
+
+<section class="band finder" id="elegir"><div class="wrap">
+  <div>
+    <h2>¿Cuál es tu situación hoy?</h2>
+    <p class="lead">Elegí lo que más se parece a tu momento y te recomendamos por dónde empezar.</p>
+    <div class="qs" id="qs"></div>
+  </div>
+  <div class="rec" id="rec" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="guias"><div class="wrap">
+  <h2>Todas las guías</h2>
+  <p class="lead">Cada guía trae ejercicios para completar con tus números, ejemplos con montos realistas y una planilla de Google Sheets y Excel.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrar por tema"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band pack" id="pack"><div class="wrap">
+  <div>
+    <h2>Las 6 guías juntas, a menos de la mitad</h2>
+    <ul>
+      <li>Ruta de 90 días: ordenar, salir de deudas, ahorrar e invertir</li>
+      <li>Todas las planillas en un solo archivo conectado</li>
+      <li>Actualizaciones cuando cambien tasas o normas, sin costo extra</li>
+    </ul>
+  </div>
+  <div class="ticket">
+    <div class="old" id="oldP"></div>
+    <div class="new" id="packP"></div>
+    <div class="save" id="saveP"></div>
+    <div><button class="add" id="packBtn">Agregar el pack</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Así de simple</h2>
+  <div class="steps">
+    <div><h3>Elegís tu guía</h3><p>Una, varias o el pack completo. Pagás una sola vez, sin suscripción.</p></div>
+    <div><h3>La recibís al instante</h3><p>PDF y planillas en tu email, para usar desde el celular o la compu.</p></div>
+    <div><h3>Lo aplicás con tus números</h3><p>Cada capítulo termina con un ejercicio de 15 minutos para hacer ese mismo día.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqw">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿Necesito saber de economía?</summary><p>No. Todo está explicado con palabras simples y ejemplos de sueldos y gastos comunes.</p></details>
+    <details><summary>¿Me dicen en qué invertir?</summary><p>No damos recomendaciones personales. Te explicamos cómo funciona cada opción (plazo fijo, fondos comunes, dólar MEP, bonos, CEDEARs), sus riesgos y cómo comparar, para que decidas vos.</p></details>
+    <details><summary>¿Sirve con cualquier sueldo?</summary><p>Sí. El método de presupuesto funciona con ingresos fijos, variables o de monotributo.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Con tarjeta de débito o crédito, transferencia o Mercado Pago. Es un pago único.</p></details>
+    <details><summary>¿Y si no me sirve?</summary><p>Tenés 7 días para pedir la devolución escribiendo al correo de contacto.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>PlataOrdenada</h3><p>Educación financiera simple, en pesos.</p></div>
+  <div><h3>Contacto</h3><p>hola@plataordenada.example</p><p>WhatsApp +54 9 11 5555-0163</p></div>
+  <div><h3>Seguinos</h3><p>Tips de ahorro todas las semanas en redes.</p></div>
+</div>
+<div class="wrap note">Guías, precios y datos de contacto de ejemplo: reemplazalos por los tuyos. Contenido educativo; no constituye asesoramiento financiero, impositivo ni recomendación de inversión. Toda inversión tiene riesgos.</div>
+</footer>
+
+<dialog id="dlg"><div class="dh"><div id="dArt"></div><div><div class="chips" id="dChips"></div><h3 id="dTitle" style="font-size:26px"></h3></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><strong>Índice</strong><ol id="dToc"></ol><strong id="dSmpT"></strong><table class="smp" id="dSmp"></table><p class="tip" id="dSmpN"></p><div class="buy" style="margin-top:14px"><span class="price" id="dPrice"></span><button class="add" id="dAdd"></button></div></div></dialog>
+
+<dialog id="cart"><div class="dh"><h3 style="font-size:28px">Tu carrito</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><ul class="cl" id="cl"></ul><div class="tot"><span>Total</span><span id="ct"></span></div><p class="tip" id="ctip"></p><button class="b1" id="pay" style="border:0;width:100%">Ir al pago</button><p class="tip" id="payMsg" hidden>Esta landing es una muestra: conectá tu cobro (Mercado Pago, Hotmart o Tiendanube) para activar el pago y el envío automático de los archivos.</p></div></dialog>
+
+<script>
+{
+const P=[
+ {id:"pre",t:"Presupuesto en 30 días",cat:"Ordenarme",p:4900,bg:"#ffe14d",ink:"#121630",art:"pig",pg:48,
+  d:"Sabé a dónde va cada peso y armá un presupuesto que se sostenga mes a mes.",
+  toc:["Tu foto financiera en una tarde","El método 50/30/20 adaptado a la inflación","Gastos hormiga: encontrarlos y recortarlos","Fondo de emergencia paso a paso","Revisión mensual en 20 minutos"],
+  st:"Ejemplo: sueldo de $1.200.000",s:[["Necesidades (50 %)","$600.000"],["Gustos (30 %)","$360.000"],["Ahorro y deudas (20 %)","$240.000"]],n:"Montos de ejemplo para mostrar el método."},
+ {id:"deu",t:"Chau deudas de tarjeta",cat:"Deudas",p:5900,bg:"#ff7a6b",ink:"#121630",art:"card",pg:52,
+  d:"Un plan concreto para salir del pago mínimo y dejar de pagar intereses.",
+  toc:["Por qué el pago mínimo te deja atrapado","Leer el resumen de la tarjeta","Métodos bola de nieve y avalancha","Cuotas sin interés: cuándo sí y cuándo no","Negociar y refinanciar"],
+  st:"Ejemplo: método avalancha",s:[["1° Tarjeta A (mayor tasa)","pagar todo lo posible"],["2° Tarjeta B","pago mínimo"],["3° Préstamo personal","cuota fija"]],n:"Primero se cancela la deuda con la tasa más alta."},
+ {id:"inv",t:"Ahorro e inversión desde cero",cat:"Invertir",p:7900,bg:"#5ee6b0",ink:"#121630",art:"chart",pg:84,
+  d:"Entendé plazo fijo, fondos money market, dólar MEP, bonos y CEDEARs sin vueltas.",
+  toc:["Antes de invertir: objetivos y plazos","Riesgo, rendimiento y liquidez","Plazo fijo y fondos money market","Dólar MEP: qué es y cómo se opera","Bonos y CEDEARs para principiantes","Abrir una cuenta en un ALyC"],
+  st:"Cómo comparar opciones",s:[["Liquidez","¿cuándo puedo sacar la plata?"],["Riesgo","¿puedo perder parte?"],["Moneda","¿pesos o dólares?"]],n:"La guía es educativa: no recomienda instrumentos."},
+ {id:"pla",t:"Planilla de gastos lista para usar",cat:"Ordenarme",p:3900,bg:"#ffffff",ink:"#121630",art:"sheet",pg:12,
+  d:"Google Sheets y Excel con gráficos automáticos. Cargás tus gastos y ella hace el resto.",
+  toc:["Carga rápida desde el celular","Categorías editables","Gráfico mensual automático","Comparación mes contra mes","Seguimiento de metas de ahorro"],
+  st:"Lo que ves cada mes",s:[["Total gastado","automático"],["Categoría que más creció","automático"],["Cuánto falta para tu meta","automático"]],n:"Incluye un video corto de cómo usarla."},
+ {id:"par",t:"Finanzas en pareja",cat:"Ordenarme",p:4500,bg:"#ffb4d2",ink:"#121630",art:"coins",pg:40,
+  d:"Hablen de plata sin pelear: cuentas compartidas, gastos y metas en común.",
+  toc:["La primera charla sobre plata","Proporcional, 50/50 o todo junto","Cuenta común y gastos personales","Metas en pareja: viaje, mudanza, auto","Plantilla de reunión mensual"],
+  st:"Ejemplo: aporte proporcional",s:[["Ingreso A: $900.000","60 % de los gastos"],["Ingreso B: $600.000","40 % de los gastos"]],n:"Cada uno aporta según lo que gana."},
+ {id:"emp",t:"Monotributo y finanzas para emprendedores",cat:"Emprender",p:6900,bg:"#8fa8ff",ink:"#121630",art:"shop",pg:64,
+  d:"Separá la plata del negocio, poné bien tus precios y ordená el monotributo.",
+  toc:["Separar finanzas personales y del negocio","Calcular costos y fijar precios","Monotributo: categorías y recategorización","Facturación electrónica paso a paso","Sueldo propio y caja del negocio"],
+  st:"Fórmula de precio",s:[["Costo directo","$8.000"],["Gastos fijos por unidad","$2.000"],["Margen 40 %","$4.000"],["Precio de venta","$14.000"]],n:"Montos de ejemplo. Confirmá los valores vigentes en ARCA."}
+];
+const PACK=16900,ALL=P.reduce((a,b)=>a+b.p,0);
+const ars=n=>"$"+n.toLocaleString("es-AR");
+const A={
+ pig:i=>`<ellipse cx="100" cy="88" rx="52" ry="38" fill="#ff8fb3"/><ellipse cx="100" cy="98" rx="52" ry="28" fill="#00000012"/><path d="M70 56l8-16 12 14z" fill="#ff8fb3"/><ellipse cx="150" cy="88" rx="14" ry="11" fill="#ff6f9c"/><circle cx="146" cy="86" r="2.5" fill="${i}"/><circle cx="154" cy="86" r="2.5" fill="${i}"/><circle cx="128" cy="74" r="4" fill="${i}"/><rect x="88" y="50" width="26" height="6" rx="3" fill="${i}"/><rect x="66" y="116" width="12" height="16" rx="4" fill="#ff6f9c"/><rect x="118" y="116" width="12" height="16" rx="4" fill="#ff6f9c"/><circle cx="101" cy="30" r="12" fill="#f5b700"/><text x="101" y="35" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="14" fill="${i}">$</text>`,
+ card:i=>`<g transform="rotate(-8 100 80)"><rect x="40" y="44" width="120" height="76" rx="10" fill="${i}"/><rect x="40" y="58" width="120" height="14" fill="#ffffff55"/><rect x="54" y="88" width="24" height="16" rx="3" fill="#ffe14d"/></g><path d="M96 30l18 112" stroke="#fff" stroke-width="5" stroke-dasharray="8 6"/><circle cx="136" cy="128" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="156" cy="112" r="10" fill="none" stroke="#fff" stroke-width="5"/><path d="M128 102l36 32M164 96l-34 38" stroke="#fff" stroke-width="5"/>`,
+ chart:i=>`<path d="M30 130h140" stroke="${i}" stroke-width="4"/>${[30,46,40,62,78,96].map((h,k)=>`<rect x="${38+k*22}" y="${128-h}" width="14" height="${h}" rx="3" fill="${i}" opacity="${.45+k*.11}"/>`).join("")}<path d="M42 100l30-14 22 6 28-26 26 6 18-24" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 42h16v16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ sheet:i=>`<rect x="34" y="28" width="132" height="104" rx="8" fill="#e8f7ef" stroke="${i}" stroke-width="3"/><rect x="34" y="28" width="132" height="20" rx="8" fill="#1f9d62"/>${[0,1,2,3].map(r=>`<path d="M34 ${68+r*16}h132" stroke="#1f9d6255" stroke-width="2"/>`).join("")}<path d="M76 48v84M122 48v84" stroke="#1f9d6255" stroke-width="2"/><path d="M130 118a24 24 0 1 1 0-1z" fill="none"/><circle cx="144" cy="104" r="20" fill="#ffe14d"/><path d="M144 104V84a20 20 0 0 1 19 26z" fill="#ff7a6b"/>`,
+ coins:i=>`<ellipse cx="78" cy="108" rx="34" ry="12" fill="#c98f00"/>${[0,1,2,3].map(k=>`<ellipse cx="78" cy="${102-k*12}" rx="34" ry="12" fill="#f5b700" stroke="#c98f00" stroke-width="2"/>`).join("")}<ellipse cx="128" cy="118" rx="30" ry="11" fill="#c98f00"/>${[0,1,2].map(k=>`<ellipse cx="128" cy="${112-k*11}" rx="30" ry="11" fill="#f5b700" stroke="#c98f00" stroke-width="2"/>`).join("")}<path d="M103 46c-8-12-26-4-16 10l16 14 16-14c10-14-8-22-16-10z" fill="#ff4f7b"/>`,
+ shop:i=>`<rect x="44" y="64" width="112" height="70" fill="#fff"/><path d="M38 64h124l-10-26H48z" fill="${i}"/>${[0,1,2,3,4].map(k=>`<path d="M${38+k*25} 64a12.5 12 0 0 0 25 0z" fill="${k%2?"#ffe14d":"#ff7a6b"}"/>`).join("")}<rect x="60" y="92" width="30" height="42" rx="3" fill="${i}"/><rect x="104" y="88" width="38" height="24" rx="3" fill="#cfe0ff"/><rect x="132" y="20" width="34" height="44" rx="3" fill="#fff" stroke="${i}" stroke-width="3" transform="rotate(10 149 42)"/><path d="M140 32h18M139 40h18M138 48h12" stroke="${i}" stroke-width="3" transform="rotate(10 149 42)"/>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=b=>`<svg viewBox="0 0 200 150" role="img" aria-label="Portada de ${esc(b.t)}"><rect width="200" height="150" fill="${b.bg}"/><circle cx="178" cy="12" r="44" fill="#ffffff" opacity=".22"/>${A[b.art](b.ink)}</svg>`;
+let cart=[];try{cart=JSON.parse(localStorage.getItem("plata-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("plata-cart",JSON.stringify(cart))}catch(e){}};
+const $=id=>document.getElementById(id);
+let cat="Todas",cur=null;
+const Q=[{k:"sit",t:"Hoy me pasa que…",o:["Llego justo a fin de mes","Tengo deudas en la tarjeta","Ahorro pero no sé dónde ponerla","Tengo un emprendimiento"]},{k:"con",t:"Manejo la plata…",o:["Solo/a","En pareja"]}];
+const ans={sit:"Llego justo a fin de mes",con:"Solo/a"};
+const recommend=()=>{
+ if(ans.sit==="Tengo deudas en la tarjeta")return["deu","Primero frenamos los intereses: es lo que más plata te ahorra hoy."];
+ if(ans.sit==="Ahorro pero no sé dónde ponerla")return["inv","Ya tenés el hábito: ahora aprendé a comparar opciones y cuidar tus ahorros."];
+ if(ans.sit==="Tengo un emprendimiento")return["emp","Separar la caja del negocio es el primer paso para saber si estás ganando."];
+ return ans.con==="En pareja"?["par","Un sistema claro para los dos evita discusiones y hace que el sueldo rinda."]:["pre","Con un presupuesto simple vas a ver a dónde se va la plata desde la primera semana."];
+};
+const inCart=id=>cart.includes(id)||cart.includes("pack");
+const btn=id=>inCart(id)?"En el carrito ✓":"Agregar";
+const drawQ=()=>{$("qs").innerHTML=Q.map(q=>`<div><label>${q.t}</label><div class="opts">${q.o.map(o=>`<button class="opt" data-q="${q.k}" data-v="${o}" aria-pressed="${ans[q.k]===o}">${o}</button>`).join("")}</div></div>`).join("");
+ const [id,why]=recommend(),b=P.find(x=>x.id===id);
+ $("rec").innerHTML=`${art(b)}<div><div class="chips"><span class="chip">Te recomendamos</span></div><h3 style="font-size:28px">${esc(b.t)}</h3><p class="why">${esc(why)}</p><div class="buy"><span class="price">${ars(b.p)}</span><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button><button class="peek" data-open="${b.id}">Ver índice</button></div></div>`};
+$("cards").innerHTML=P.map(b=>`<button class="cd" data-open="${b.id}">${art(b)}<span>${esc(b.t)}</span><small>${ars(b.p)}</small></button>`).join("");
+const cats=["Todas",...new Set(P.map(b=>b.cat))];
+const drawTabs=()=>{$("tabs").innerHTML=cats.map(c=>`<button class="tab" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")};
+const drawGrid=()=>{$("grid").innerHTML=P.filter(b=>cat==="Todas"||b.cat===cat).map(b=>`<article class="item">${art(b)}<div class="in"><div class="chips"><span class="chip">${b.cat}</span><span class="chip">${b.id==="pla"?"Google Sheets y Excel":b.pg+" páginas + planilla"}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="buy"><span class="price">${ars(b.p)}</span><button class="peek" data-open="${b.id}">Ver índice</button><button class="add${inCart(b.id)?" on":""}" data-add="${b.id}">${btn(b.id)}</button></div></div></article>`).join("")};
+const total=()=>cart.includes("pack")?PACK:cart.reduce((a,id)=>a+(P.find(b=>b.id===id)?.p||0),0);
+const drawCart=()=>{
+ $("cc").textContent=cart.includes("pack")?6:cart.length;
+ $("cl").innerHTML=cart.length?cart.map(id=>{const b=id==="pack"?{t:"Pack completo (6 guías)",p:PACK}:P.find(x=>x.id===id);return `<li><span>${esc(b.t)}</span><span style="white-space:nowrap">${ars(b.p)} <button data-rm="${id}">Quitar</button></span></li>`}).join(""):`<li class="tip">Todavía no agregaste ninguna guía.</li>`;
+ $("ct").textContent=ars(total());
+ $("ctip").textContent=!cart.includes("pack")&&total()>PACK?`Con el pack completo pagás ${ars(PACK)} y te llevás las 6 guías.`:"";
+ $("pay").disabled=!cart.length;$("pay").style.opacity=cart.length?1:.5;
+ $("packBtn").textContent=cart.includes("pack")?"El pack está en el carrito ✓":"Agregar el pack";
+};
+const fillDlg=b=>{cur=b;$("dArt").innerHTML=art(b);$("dChips").innerHTML=`<span class="chip">${b.cat}</span>`;$("dTitle").textContent=b.t;$("dToc").innerHTML=b.toc.map(x=>`<li>${esc(x)}</li>`).join("");$("dSmpT").textContent=b.st;$("dSmp").innerHTML=b.s.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");$("dSmpN").textContent=b.n;$("dPrice").textContent=ars(b.p);$("dAdd").textContent=inCart(b.id)?"En el carrito ✓":"Agregar al carrito";$("dAdd").className="add"+(inCart(b.id)?" on":"")};
+const redraw=()=>{save();drawGrid();drawQ();drawCart();if(cur)fillDlg(cur)};
+const add=id=>{if(id==="pack")cart=["pack"];else if(!inCart(id))cart.push(id);redraw()};
+$("oldP").textContent=`Por separado: ${ars(ALL)}`;$("packP").textContent=ars(PACK);$("saveP").textContent=`Ahorrás ${ars(ALL-PACK)}`;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,dialog");if(!t)return;
+ if(t.dataset.cat){cat=t.dataset.cat;drawTabs();drawGrid()}
+ else if(t.dataset.q){ans[t.dataset.q]=t.dataset.v;drawQ()}
+ else if(t.dataset.add)add(t.dataset.add);
+ else if(t.dataset.open){fillDlg(P.find(b=>b.id===t.dataset.open));$("dlg").showModal()}
+ else if(t.dataset.rm){cart=cart.filter(x=>x!==t.dataset.rm);redraw()}
+ else if(t.hasAttribute("data-close"))t.closest("dialog").close();
+ else if(t.id==="dAdd")add(cur.id);
+ else if(t.id==="packBtn"){add("pack");$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="cartBtn"){$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="pay")$("payMsg").hidden=false;
+ else if(t.tagName==="DIALOG"&&e.target===t)t.close();
+});
+$("dlg").addEventListener("close",()=>{cur=null});
+drawTabs();drawGrid();drawQ();drawCart();
+}
+</script>
+</body>
+</html>

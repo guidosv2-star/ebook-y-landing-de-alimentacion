@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despensa de Ebooks</title>
+<meta name="claude:search" content="Landing page en español que vende una colección de ebooks de alimentación saludable: desayunos, batch cooking, cocina vegetal, comer con poco presupuesto, snacks para chicos y lectura de etiquetas. Las portadas ilustradas se ven como libros en un estante de despensa; se puede filtrar por tema, ver el índice de cada ebook y armar un carrito con un pack completo. Tienda de infoproductos de nutrición y recetas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, appetising shop landing, calm and trustworthy
+   IDEA a pantry shelf: each ebook is a jar-like illustrated cover standing on wood
+   PICTURE six drawn covers in a row on a shelf, each with its food painted large
+   COLOUR deep olive ground for the shelf band, white below, tomato accent, citrus support
+   TYPE Young Serif display + Figtree text
+   LAYOUT title and pitch across the top, shelf full width under it; phone: title, shelf scroller, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121611);--ink:light-dark(#1b211a,#eef2ea);--mute:light-dark(#5a6457,#a9b4a4);--olive:light-dark(#24452a,#17301c);--olive2:light-dark(#2f5a36,#21412a);--tom:#e4472d;--cit:#f5c443;--card:light-dark(#f4f7f1,#1b211a);--line:light-dark(#dfe6da,#2c3529);--wood:#a86b3c;--wood2:#7d4a25}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cit);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--olive);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Young Serif",serif;font-size:22px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--cit)}
+nav a.l{text-decoration:none;opacity:.85;font-weight:600}
+nav a.l:hover{opacity:1}
+.cartbtn{background:var(--cit);color:#1b211a;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+.hero{background:var(--olive);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{font-size:17px;color:#dfe9dc;max-width:58ch;margin:0 0 18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b1,.b2{border-radius:999px;padding:12px 22px;min-height:46px;font-weight:800;border:2px solid transparent;text-decoration:none;display:inline-flex;align-items:center}
+.b1{background:var(--tom);color:#fff}
+.b1:hover{filter:brightness(1.08)}
+.b2{border-color:#ffffff66;color:#fff;background:transparent}
+.b2:hover{border-color:#fff}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.facts b{display:block;font-family:"Young Serif",serif;font-size:32px;font-weight:400;color:var(--cit);line-height:1.1}
+.facts li{color:#dfe9dc;font-size:14px}
+.shelf{margin-top:36px;position:relative}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end;padding:0 clamp(4px,1vw,14px)}
+.book{border:0;padding:0;background:none;position:relative;transition:transform .25s}
+.book:hover{transform:translateY(-8px) rotate(-1deg)}
+.book svg{display:block;width:100%;height:auto;border-radius:4px 8px 8px 4px;box-shadow:0 1px 0 #0002,6px 6px 0 #0003}
+.board{height:22px;background:linear-gradient(var(--wood),var(--wood2));border-radius:3px;box-shadow:0 10px 0 #0000002a}
+.hint{color:#cfdccb;font-size:14px;margin:20px 0 0;padding-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tab{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.item{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.item svg{width:110px;height:auto;border-radius:3px 6px 6px 3px;box-shadow:4px 4px 0 #0002}
+.item h3{font-size:22px;margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.item p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute);margin-bottom:12px}
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:"Young Serif",serif;font-size:24px;white-space:nowrap}
+.add{background:var(--tom);color:#fff;border:0;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:800}
+.add.in{background:var(--olive2)}
+.peek{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;font-weight:600}
+.pack{background:var(--cit);color:#1b211a}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pack h2{font-size:clamp(32px,4vw,48px)}
+.pack ul{margin:16px 0 0;padding-left:20px}
+.ticket{background:#fff;color:#1b211a;border-radius:18px;padding:28px;border:2px dashed #1b211a}
+.ticket .old{text-decoration:line-through;color:#6b6b6b;font-size:18px}
+.ticket .new{font-family:"Young Serif",serif;font-size:clamp(48px,7vw,72px);line-height:1}
+.ticket .save{display:inline-block;background:var(--tom);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin:8px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.steps div{border-top:3px solid var(--olive2);padding-top:14px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer;font-size:17px;min-height:30px}
+details p{color:var(--mute);margin:10px 0 0;max-width:70ch}
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+footer{background:var(--olive);color:#dfe9dc;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:22px;margin-bottom:8px}
+footer p{margin:4px 0}
+.note{font-size:13px;color:#b9c7b4;margin-top:24px}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0b120cb3}
+.dh{display:flex;gap:16px;padding:22px 22px 0;align-items:start}
+.dh svg{width:90px;flex:none;border-radius:3px 6px 6px 3px}
+.db{padding:16px 22px 22px}
+.db ol{padding-left:22px;margin:8px 0 16px}
+.db li{margin:3px 0}
+.x{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:20px;flex:none;color:var(--ink)}
+.sample{background:var(--card);border-left:4px solid var(--cit);padding:12px 14px;border-radius:6px;font-size:15px}
+.cl{list-style:none;padding:0;margin:0 0 14px}
+.cl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cl button{background:none;border:0;color:var(--tom);font-weight:700;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:8px 0 14px}
+.tip{font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);padding:14px 0}
+@media(max-width:900px){.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.row .book{flex:0 0 31%;scroll-snap-align:start}.hero .top,.pack .wrap,.faqw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{display:none}.row .book{flex-basis:44%}.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:84px minmax(0,1fr);padding:14px}.item svg{width:84px}}
+@media(prefers-reduced-motion:reduce){.book{transition:none}.book:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">La Despensa<span>.</span></a>
+  <a class="l" href="#catalogo">Ebooks</a>
+  <a class="l" href="#pack">Pack completo</a>
+  <a class="l" href="#faq">Preguntas</a>
+  <button class="cartbtn" id="cartBtn" aria-haspopup="dialog">Carrito (<span id="cc">0</span>)</button>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Comé mejor sin complicarte: seis guías prácticas para tu cocina</h1>
+    </div>
+    <div>
+      <p>Recetas reales, planes semanales y listas de compras para desayunar bien, cocinar una vez para toda la semana y entender lo que comprás.</p>
+      <div class="cta"><a class="b1" href="#catalogo">Ver los ebooks</a><a class="b2" href="#pack">Pack completo a 39 €</a></div>
+    </div>
+  </div>
+  <div class="shelf">
+    <div class="row" id="shelf" aria-label="Estante de ebooks"></div>
+    <div class="board"></div>
+  </div>
+  <ul class="facts" style="margin-top:26px">
+    <li><b>6</b>ebooks en PDF</li>
+    <li><b>165</b>recetas</li>
+    <li><b>4</b>planes semanales</li>
+    <li><b>Descarga</b>inmediata</li>
+  </ul>
+  <p class="hint">Tocá una portada para ver el índice y una receta de muestra.</p>
+</div></header>
+
+<section class="band" id="catalogo"><div class="wrap">
+  <h2>Elegí por dónde empezar</h2>
+  <p class="lead">Cada ebook resuelve una situación concreta de la semana. Todos incluyen lista de compras imprimible y tabla de equivalencias.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrar por tema"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band pack" id="pack"><div class="wrap">
+  <div>
+    <h2>La biblioteca completa, a menos de la mitad de precio</h2>
+    <p>Los seis ebooks juntos, más las actualizaciones que salgan este año sin costo extra.</p>
+    <ul>
+      <li>Plan de 4 semanas que combina batch cooking y desayunos</li>
+      <li>Lista de despensa base para tener siempre a mano</li>
+      <li>Calendario de frutas y verduras de estación</li>
+    </ul>
+  </div>
+  <div class="ticket">
+    <div class="old" id="oldP"></div>
+    <div class="new">39 €</div>
+    <div class="save" id="saveP"></div>
+    <div><button class="add" id="packBtn">Agregar el pack al carrito</button></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+    <div><h3>Elegís tus guías</h3><p>Sumá uno o varios ebooks al carrito, o el pack completo.</p></div>
+    <div><h3>Pagás una sola vez</h3><p>Sin suscripción. Tarjeta, transferencia o billetera digital.</p></div>
+    <div><h3>Descargás al instante</h3><p>Te llega el PDF por email, listo para leer en el celular o imprimir.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqw">
+  <div><h2>Preguntas frecuentes</h2></div>
+  <div>
+    <details open><summary>¿En qué formato llegan los ebooks?</summary><p>En PDF, pensado para leer cómodo en el celular y para imprimir en A4. Las listas de compras vienen en una página aparte.</p></details>
+    <details><summary>¿Reemplazan la consulta con un profesional?</summary><p>No. Son guías de cocina y organización para una alimentación variada. Si tenés una condición de salud, embarazo o una dieta indicada, consultá con un médico o nutricionista matriculado.</p></details>
+    <details><summary>¿Las recetas son caras o difíciles?</summary><p>Usan ingredientes de supermercado o verdulería y técnicas básicas. Cada receta indica tiempo, porciones y cuánto dura en la heladera.</p></details>
+    <details><summary>¿Puedo pedir un reembolso?</summary><p>Sí, dentro de los 7 días de la compra, escribiendo al correo de contacto.</p></details>
+    <details><summary>¿Sirven para personas veganas o celíacas?</summary><p>“Cocina vegetal completa” es 100 % vegetal. Las demás guías marcan qué recetas son sin TACC y cuáles se adaptan con un reemplazo.</p></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>La Despensa</h3><p>Guías de cocina saludable para el día a día.</p></div>
+  <div><h3>Contacto</h3><p>hola@ladespensa.example</p><p>+54 11 5555-0142</p></div>
+  <div><h3>Seguinos</h3><p>Recetas nuevas cada semana en redes.</p></div>
+</div>
+<div class="wrap note">Contenido, precios y datos de contacto de ejemplo: reemplazalos por los tuyos. La información es educativa y no sustituye la consulta profesional.</div>
+</footer>
+
+<dialog id="dlg"><div class="dh"><div id="dCover"></div><div><span class="tag" id="dTag"></span><h3 id="dTitle" style="font-size:26px"></h3><div class="meta" id="dMeta"></div></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><strong>Índice</strong><ol id="dToc"></ol><strong>Receta de muestra</strong><div class="sample" id="dSample"></div><div class="buy" style="margin-top:16px"><span class="price" id="dPrice"></span><button class="add" id="dAdd"></button></div></div></dialog>
+
+<dialog id="cart"><div class="dh"><h3 style="font-size:28px">Tu carrito</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="db"><ul class="cl" id="cl"></ul><div class="tot"><span>Total</span><span id="ct"></span></div><p class="tip" id="ctip"></p><button class="b1" id="pay" style="border:0;width:100%;justify-content:center">Ir al pago</button><p class="tip" id="payMsg" hidden>Esta landing es una muestra: conectá aquí tu plataforma de cobro (Hotmart, Gumroad, Mercado Pago o Stripe) para activar el pago y la entrega automática del PDF.</p></div></dialog>
+
+<script>
+{
+const B=[
+ {id:"des",cat:"Rutinas",t:"Desayunos que sostienen",d:"30 desayunos con proteína y fibra para llegar al mediodía sin picar.",p:9,pg:64,r:30,bg:"#f5c443",fg:"#1b211a",art:"egg",
+  toc:["Qué hace que un desayuno sacie","Bowls de avena y yogur","Tostadas saladas","Opciones para llevar","Desayunos sin TACC","Lista de compras base"],
+  s:"Avena nocturna de manzana: ½ taza de avena, ½ taza de yogur natural, ½ manzana rallada, canela y 1 cda de semillas. Mezclar, tapar y dejar en la heladera toda la noche. Dura 3 días."},
+ {id:"bat",cat:"Rutinas",t:"Batch cooking en 2 horas",d:"Cocinás el domingo y tenés almuerzos y cenas resueltos de lunes a viernes.",p:12,pg:92,r:40,bg:"#e4472d",fg:"#fff",art:"pot",
+  toc:["Cómo organizar la cocina en 2 horas","4 menús semanales completos","Bases: granos, legumbres y verduras asadas","Salsas que cambian todo","Conservar y congelar sin errores"],
+  s:"Bandeja de verduras asadas: calabaza, cebolla morada, zanahoria y garbanzos cocidos con aceite, sal y pimentón. 35 min a 200 °C. Base para 3 comidas distintas."},
+ {id:"veg",cat:"Vegetal",t:"Cocina vegetal completa",d:"Platos 100 % vegetales con buena proteína: legumbres, tofu, semillas y granos.",p:12,pg:84,r:35,bg:"#2f8a4a",fg:"#fff",art:"avo",
+  toc:["Combinar proteínas vegetales","Legumbres sin hinchazón","Tofu y tempeh paso a paso","Hamburguesas y albóndigas","Hierro y B12: qué saber"],
+  s:"Guiso de lentejas exprés: sofreír cebolla, ajo y morrón; sumar 1 taza de lentejas, tomate triturado, comino y 3 tazas de agua. 25 min a fuego medio."},
+ {id:"eco",cat:"Ahorro",t:"Comer bien con poco presupuesto",d:"Menús semanales económicos con ingredientes de estación y cero desperdicio.",p:8,pg:56,r:28,bg:"#f0e3c4",fg:"#1b211a",art:"basket",
+  toc:["La despensa económica","Comprar de estación","Recetas con sobras","Menú semanal tipo","Planilla de gastos"],
+  s:"Tortilla de verduras al horno: 4 huevos, 1 papa y 1 zapallito rallados, cebolla y queso. 25 min a 180 °C. Rinde 4 porciones."},
+ {id:"kid",cat:"Familia",t:"Loncheras y snacks para chicos",d:"Ideas para la escuela y la merienda que los chicos sí comen.",p:9,pg:58,r:32,bg:"#7fc6e8",fg:"#1b211a",art:"apple",
+  toc:["Armar una lonchera equilibrada","Snacks sin ultraprocesados","Muffins y galletas caseras","Cocinar con chicos","Ideas para 20 días de escuela"],
+  s:"Muffins de banana y avena: 2 bananas pisadas, 2 huevos, 1 taza de avena, 1 cdita de polvo de hornear y pasas. 20 min a 180 °C."},
+ {id:"eti",cat:"Compras",t:"Cómo leer etiquetas",d:"Entendé tabla nutricional, sellos y lista de ingredientes en 5 minutos.",p:7,pg:40,r:0,bg:"#1b211a",fg:"#f5c443",art:"label",
+  toc:["La tabla nutricional, línea por línea","Sellos de advertencia","Azúcares con otros nombres","Comparar dos productos","Guía rápida para el súper"],
+  s:"Regla rápida: si el azúcar o alguno de sus nombres (jarabe, dextrosa, maltodextrina) aparece entre los tres primeros ingredientes, es uno de los componentes principales del producto."}
+];
+const PACK=39,ALL=B.reduce((a,b)=>a+b.p,0);
+const art={
+ egg:`<ellipse cx="100" cy="170" rx="62" ry="56" fill="#fff"/><ellipse cx="100" cy="176" rx="62" ry="50" fill="#0000000f"/><circle cx="104" cy="166" r="26" fill="#f39a1e"/><circle cx="96" cy="158" r="8" fill="#ffd27a"/>`,
+ pot:`<rect x="38" y="140" width="124" height="80" rx="14" fill="#1b211a"/><rect x="38" y="140" width="124" height="16" fill="#ffffff22"/><rect x="26" y="146" width="18" height="10" rx="5" fill="#1b211a"/><rect x="156" y="146" width="18" height="10" rx="5" fill="#1b211a"/><path d="M76 128c-8-14 8-18 0-32M100 128c-8-14 8-18 0-32M124 128c-8-14 8-18 0-32" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+ avo:`<path d="M100 100c30 0 52 50 52 82a52 46 0 0 1-104 0c0-32 22-82 52-82z" fill="#1d5b2f"/><path d="M100 112c24 0 42 44 42 70a42 38 0 0 1-84 0c0-26 18-70 42-70z" fill="#d7e79a"/><circle cx="100" cy="188" r="20" fill="#8a5a2b"/><circle cx="94" cy="182" r="6" fill="#b47a44"/>`,
+ basket:`<path d="M44 160h112l-12 62H56z" fill="#a86b3c"/><path d="M56 172h88M60 190h80M64 208h72" stroke="#7d4a25" stroke-width="4"/><circle cx="78" cy="150" r="20" fill="#e4472d"/><circle cx="118" cy="146" r="22" fill="#f39a1e"/><path d="M96 150l8-40 10 40z" fill="#2f8a4a"/><path d="M70 160q30-70 60 0" stroke="#7d4a25" stroke-width="6" fill="none"/>`,
+ apple:`<path d="M100 132c-30-14-62 6-58 44 4 36 30 54 58 42 28 12 54-6 58-42 4-38-28-58-58-44z" fill="#e4472d"/><path d="M60 166c2-20 16-30 30-28" stroke="#fff" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/><path d="M100 132q2-20 12-28" stroke="#5a3a1a" stroke-width="5" fill="none"/><path d="M106 118q22-18 34-2-20 12-34 2z" fill="#2f8a4a"/>`,
+ label:`<rect x="46" y="108" width="108" height="124" rx="6" fill="#fff"/><rect x="56" y="120" width="60" height="9" fill="#1b211a"/><path d="M56 142h88M56 158h88M56 174h88M56 190h88M56 206h88" stroke="#1b211a" stroke-width="2"/><rect x="120" y="148" width="24" height="7" fill="#e4472d"/><circle cx="132" cy="196" r="28" fill="none" stroke="#f5c443" stroke-width="8"/><path d="M152 216l20 20" stroke="#f5c443" stroke-width="10" stroke-linecap="round"/>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=t=>{const w=t.split(" "),L=[];let c="";for(const x of w){if((c+" "+x).trim().length>14&&c){L.push(c);c=x}else c=(c+" "+x).trim()}L.push(c);return L.slice(0,3)};
+const cover=b=>`<svg viewBox="0 0 200 280" role="img" aria-label="Portada de ${esc(b.t)}"><rect width="200" height="280" fill="${b.bg}"/><rect width="10" height="280" fill="#00000022"/>${words(b.t).map((l,i)=>`<text x="22" y="${40+i*24}" font-family="Young Serif,Georgia,serif" font-size="21" fill="${b.fg}">${esc(l)}</text>`).join("")}${art[b.art]}<text x="22" y="264" font-family="Figtree,sans-serif" font-size="12" font-weight="800" fill="${b.fg}" opacity=".8">LA DESPENSA</text></svg>`;
+const eur=n=>n+" €";
+let cart=[];try{cart=JSON.parse(localStorage.getItem("despensa-cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("despensa-cart",JSON.stringify(cart))}catch(e){}};
+const $=id=>document.getElementById(id);
+let cat="Todos",cur=null;
+$("shelf").innerHTML=B.map(b=>`<button class="book" data-open="${b.id}" aria-label="Ver ${esc(b.t)}">${cover(b)}</button>`).join("");
+const cats=["Todos",...new Set(B.map(b=>b.cat))];
+const drawTabs=()=>{$("tabs").innerHTML=cats.map(c=>`<button class="tab" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")};
+const inCart=id=>cart.includes(id)||cart.includes("pack");
+const drawGrid=()=>{$("grid").innerHTML=B.filter(b=>cat==="Todos"||b.cat===cat).map(b=>`<article class="item">${cover(b)}<div><span class="tag">${b.cat}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="meta">${b.pg} páginas${b.r?` · ${b.r} recetas`:""}</div><div class="buy"><span class="price">${eur(b.p)}</span><button class="add${inCart(b.id)?" in":""}" data-add="${b.id}">${inCart(b.id)?"En el carrito":"Agregar"}</button><button class="peek" data-open="${b.id}">Ver índice</button></div></div></article>`).join("")};
+const total=()=>cart.includes("pack")?PACK:cart.reduce((a,id)=>a+(B.find(b=>b.id===id)?.p||0),0);
+const drawCart=()=>{
+ $("cc").textContent=cart.includes("pack")?6:cart.length;
+ $("cl").innerHTML=cart.length?cart.map(id=>{const b=id==="pack"?{t:"Pack completo (6 ebooks)",p:PACK}:B.find(x=>x.id===id);return `<li><span>${esc(b.t)}</span><span style="white-space:nowrap">${eur(b.p)} <button data-rm="${id}" aria-label="Quitar">Quitar</button></span></li>`}).join(""):`<li class="empty">Todavía no agregaste ningún ebook.</li>`;
+ $("ct").textContent=eur(total());
+ const n=cart.filter(x=>x!=="pack").length;
+ $("ctip").textContent=n>=4&&total()>PACK?`Con el pack completo pagás ${PACK} € y te llevás los 6.`:"";
+ $("pay").disabled=!cart.length;$("pay").style.opacity=cart.length?1:.5;
+ $("packBtn").textContent=cart.includes("pack")?"El pack está en el carrito":"Agregar el pack al carrito";
+};
+const add=id=>{if(id==="pack"){cart=["pack"]}else if(!inCart(id)){cart.push(id)}save();drawGrid();drawCart();if(cur)fillDlg(cur)};
+const fillDlg=b=>{cur=b;$("dCover").innerHTML=cover(b);$("dTag").textContent=b.cat;$("dTitle").textContent=b.t;$("dMeta").textContent=`${b.pg} páginas${b.r?` · ${b.r} recetas`:""} · PDF`;$("dToc").innerHTML=b.toc.map(x=>`<li>${esc(x)}</li>`).join("");$("dSample").textContent=b.s;$("dPrice").textContent=eur(b.p);$("dAdd").textContent=inCart(b.id)?"En el carrito":"Agregar al carrito";$("dAdd").className="add"+(inCart(b.id)?" in":"")};
+$("oldP").textContent=`Por separado: ${eur(ALL)}`;$("saveP").textContent=`Ahorrás ${eur(ALL-PACK)}`;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,dialog");if(!t)return;
+ if(t.dataset.cat){cat=t.dataset.cat;drawTabs();drawGrid()}
+ else if(t.dataset.add)add(t.dataset.add);
+ else if(t.dataset.open){fillDlg(B.find(b=>b.id===t.dataset.open));$("dlg").showModal()}
+ else if(t.dataset.rm){cart=cart.filter(x=>x!==t.dataset.rm);save();drawGrid();drawCart()}
+ else if(t.hasAttribute("data-close"))t.closest("dialog").close();
+ else if(t.id==="dAdd")add(cur.id);
+ else if(t.id==="packBtn"){add("pack");$("cart").showModal()}
+ else if(t.id==="cartBtn"){$("payMsg").hidden=true;$("cart").showModal()}
+ else if(t.id==="pay")$("payMsg").hidden=false;
+ else if(t.tagName==="DIALOG"&&e.target===t)t.close();
+});
+$("dlg").addEventListener("close",()=>{cur=null});
+drawTabs();drawGrid();drawCart();
+}
+</script>
+</body>
+</html>
